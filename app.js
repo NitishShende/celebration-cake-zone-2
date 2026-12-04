@@ -1,4 +1,3 @@
-
 /* ==========================================
    CELEBRATION CAKE ZONE 2.0
    Updated Demo Website - Local Storage
@@ -7,8 +6,7 @@
 "use strict";
 
 const WHATSAPP_NUMBER = "917974449510";
-const DEMO_OTP = "123456";
-const ADMIN_PIN = "2468";
+const ADMIN_PASSWORD = "CCZ@Zone#Raipur_2026!";
 
 const KEYS = {
   user: "ccz2_user",
@@ -113,7 +111,7 @@ const DEFAULT_PRODUCTS = [
   {id:"chocolate-pudding",name:"Chocolate Pudding",category:"desserts",price:100,unit:"piece",image:"images/images/desserts/chocolate-pudding.jpg",description:"Smooth chocolate pudding"},
   {id:"fruit-custard",name:"Fruit Custard",category:"desserts",price:90,unit:"piece",image:"images/images/desserts/fruit-custard.jpg",description:"Fresh fruit custard"},
 
-  // DECORATIONS - DEMO PRICES
+  // DECORATIONS
   {id:"birthday-balloons",name:"Birthday Balloons",category:"decorations",price:99,unit:"piece",image:"images/images/decorations/birthday-balloons.jpg",description:"Colourful birthday balloons"},
   {id:"birthday-decoration-kit",name:"Birthday Decoration Kit",category:"decorations",price:299,unit:"piece",image:"images/images/decorations/birthday-decoration-kit.jpg",description:"Complete birthday decoration kit"},
   {id:"decoration-lights",name:"Decoration Lights",category:"decorations",price:199,unit:"piece",image:"images/images/decorations/decoration-lights.jpg",description:"Decorative lights for celebrations"},
@@ -122,7 +120,7 @@ const DEFAULT_PRODUCTS = [
   {id:"led-balloons",name:"LED Balloons",category:"decorations",price:149,unit:"piece",image:"images/images/decorations/led-balloons.jpg",description:"Decorative LED balloons"},
   {id:"number-balloons",name:"Number Balloons",category:"decorations",price:99,unit:"piece",image:"images/images/decorations/number-balloons.jpg",description:"Number balloons for birthdays"},
 
-  // CAKE ACCESSORIES - DEMO PRICES
+  // CAKE ACCESSORIES
   {id:"birthday-letter-candles",name:"Birthday Letter Candles",category:"cake-accessories",price:99,unit:"piece",image:"images/images/cake-accessories/birthday-letter-candles.jpg",description:"Letter candles for birthday cakes"},
   {id:"cake-board",name:"Cake Board",category:"cake-accessories",price:50,unit:"piece",image:"images/images/cake-accessories/cake-board.jpg",description:"Strong cake presentation board"},
   {id:"cake-decoration-topper",name:"Cake Decoration Topper",category:"cake-accessories",price:99,unit:"piece",image:"images/images/cake-accessories/cake-decoration-topper.jpg",description:"Decorative cake topper"},
@@ -133,7 +131,7 @@ const DEFAULT_PRODUCTS = [
   {id:"number-candles",name:"Number Candles",category:"cake-accessories",price:49,unit:"piece",image:"images/images/cake-accessories/number-candles.jpg",description:"Number candles for cakes"}
 ];
 
-/* Update built-in catalogue while preserving admin-added products. */
+/* Preserve admin-added products. */
 const savedProducts = readData(KEYS.products, []);
 const customProducts = Array.isArray(savedProducts)
   ? savedProducts.filter(product =>
@@ -206,7 +204,8 @@ function imageFallback(img) {
 }
 
 /* ==========================================
-   3. LOGIN SYSTEM - DEMO ONLY
+   3. MOBILE LOGIN - DEMO ONLY
+   No OTP required
 ========================================== */
 
 function renderLogin() {
@@ -215,7 +214,7 @@ function renderLogin() {
       <div class="auth-card">
         <div class="auth-logo">🎂</div>
         <h2>Welcome to Celebration Cake Zone</h2>
-        <p>Login with your mobile number to discover something sweet.</p>
+        <p>Enter your mobile number to continue.</p>
 
         <form id="login-form">
           <div class="form-group">
@@ -224,16 +223,15 @@ function renderLogin() {
               type="tel" inputmode="numeric" maxlength="10"
               placeholder="Enter 10 digit mobile number" required>
           </div>
+
           <button class="btn btn-primary full-width" type="submit">
-            Get Demo OTP
+            Continue to Shop
           </button>
         </form>
 
-        <div id="otp-area"></div>
-
         <div class="demo-note">
-          Demo mode: Use OTP <strong>123456</strong>.
-          No real SMS will be sent.
+          Demo login: No OTP or SMS is sent.
+          Enter a valid 10-digit Indian mobile number.
         </div>
       </div>
     </div>
@@ -249,39 +247,17 @@ function renderLogin() {
       return;
     }
 
-    $("otp-area").innerHTML = `
-      <form id="verify-form" style="margin-top:20px">
-        <div class="form-group">
-          <label>Enter OTP</label>
-          <input class="form-control" id="otp-input"
-            type="text" inputmode="numeric" maxlength="6"
-            placeholder="Enter 123456" required>
-        </div>
-        <button class="btn btn-primary full-width" type="submit">
-          Verify OTP
-        </button>
-      </form>
-    `;
+    currentUser = {
+      mobile,
+      name: "",
+      address: "",
+      loggedIn: true
+    };
 
-    $("verify-form").addEventListener("submit", event => {
-      event.preventDefault();
+    saveData(KEYS.user, currentUser);
 
-      if ($("otp-input").value.trim() !== DEMO_OTP) {
-        toast("Incorrect demo OTP.");
-        return;
-      }
-
-      currentUser = {
-        mobile,
-        name: "",
-        address: "",
-        loggedIn: true
-      };
-
-      saveData(KEYS.user, currentUser);
-      toast("Login successful!");
-      renderHome();
-    });
+    toast("Login successful!");
+    renderHome();
   });
 }
 
@@ -949,14 +925,16 @@ function showOrders() {
 }
 
 /* ==========================================
-   11. DEMO ADMIN PANEL
+   11. ADMIN PANEL
 ========================================== */
 
 function showAdmin() {
-  const pin = prompt("Enter demo admin PIN:");
+  const password = prompt("Enter admin password:");
 
-  if (pin !== ADMIN_PIN) {
-    toast("Incorrect demo admin PIN.");
+  if (password === null) return;
+
+  if (password !== ADMIN_PASSWORD) {
+    toast("Incorrect admin password.");
     return;
   }
 
