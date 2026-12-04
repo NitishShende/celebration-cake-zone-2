@@ -1,7 +1,7 @@
 
 /* ==========================================
    CELEBRATION CAKE ZONE 2.0
-   Demo Website - Local Storage
+   Updated Demo Website - Local Storage
 ========================================== */
 
 "use strict";
@@ -17,7 +17,7 @@ const KEYS = {
   orders: "ccz2_orders"
 };
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 function readData(key, fallback) {
   try {
@@ -44,83 +44,111 @@ function escapeHTML(value) {
 
 /* ==========================================
    1. PRODUCT CATALOGUE
+   All image paths use images/images/
 ========================================== */
 
 const DEFAULT_PRODUCTS = [
+
   // CAKES
-  {id:"black-forest",name:"Black Forest Cake",category:"cakes",price:499,unit:"kg",image:"images/cakes/black-forest.jpg",description:"Chocolate sponge, cream and cherries",label:"Bestseller"},
-  {id:"chocolate-truffle",name:"Chocolate Truffle",category:"cakes",price:599,unit:"kg",image:"images/cakes/chocolate-truffle.jpg",description:"Rich chocolate layers and ganache"},
-  {id:"red-velvet",name:"Red Velvet Cake",category:"cakes",price:699,unit:"kg",image:"images/cakes/red-velvet.jpg",description:"Soft red velvet with cream cheese"},
-  {id:"vanilla-cake",name:"Vanilla Cake",category:"cakes",price:449,unit:"kg",image:"images/cakes/vanilla-cake.jpg",description:"Classic vanilla cream cake"},
-  {id:"butterscotch",name:"Butterscotch Cake",category:"cakes",price:549,unit:"kg",image:"images/cakes/butterscotch.jpg",description:"Crunchy butterscotch and cream"},
-  {id:"pineapple",name:"Pineapple Cake",category:"cakes",price:449,unit:"kg",image:"images/cakes/pineapple.jpg",description:"Fresh pineapple cream cake"},
-  {id:"white-forest",name:"White Forest Cake",category:"cakes",price:549,unit:"kg",image:"images/cakes/white-forest.jpg",description:"White chocolate and cream"},
-  {id:"oreo-cake",name:"Oreo Cake",category:"cakes",price:599,unit:"kg",image:"images/cakes/oreo-cake.jpg",description:"Chocolate and Oreo cream"},
-  {id:"mango-cake",name:"Mango Cake",category:"cakes",price:599,unit:"kg",image:"images/cakes/mango-cake.jpg",description:"Delicious mango cream cake"},
-  {id:"strawberry-cake",name:"Strawberry Cake",category:"cakes",price:549,unit:"kg",image:"images/cakes/strawberry-cake.jpg",description:"Strawberry flavoured cream cake"},
-  {id:"fruit-cake",name:"Fresh Fruit Cake",category:"cakes",price:649,unit:"kg",image:"images/cakes/fruit-cake.jpg",description:"Fresh seasonal fruits and cream"},
-  {id:"kitkat-cake",name:"KitKat Cake",category:"cakes",price:699,unit:"kg",image:"images/cakes/kitkat-cake.jpg",description:"Chocolate cake with KitKat"},
-  {id:"coffee-cake",name:"Coffee Cake",category:"cakes",price:599,unit:"kg",image:"images/cakes/coffee-cake.jpg",description:"Coffee flavoured cream cake"},
-  {id:"rainbow-cake",name:"Rainbow Cake",category:"cakes",price:749,unit:"kg",image:"images/cakes/rainbow-cake.jpg",description:"Colourful layered celebration cake"},
-  {id:"blueberry-cake",name:"Blueberry Cake",category:"cakes",price:699,unit:"kg",image:"images/cakes/blueberry-cake.jpg",description:"Blueberry cream and soft sponge"},
-  {id:"chocolate-cake",name:"Chocolate Cake",category:"cakes",price:499,unit:"kg",image:"images/cakes/chocolate-cake.jpg",description:"Classic chocolate cream cake"},
-  {id:"white-chocolate",name:"White Chocolate Cake",category:"cakes",price:699,unit:"kg",image:"images/cakes/white-chocolate.jpg",description:"Smooth white chocolate cake"},
-  {id:"rasmalai-cake",name:"Rasmalai Cake",category:"cakes",price:799,unit:"kg",image:"images/cakes/rasmalai-cake.jpg",description:"Indian rasmalai inspired cake"},
-  {id:"designer-cake",name:"Designer Cake",category:"cakes",price:999,unit:"kg",image:"images/cakes/designer-cake.jpg",description:"Custom celebration cake",label:"Special"},
-  {id:"photo-cake",name:"Photo Cake",category:"cakes",price:899,unit:"kg",image:"images/cakes/photo-cake.jpg",description:"Personalized photo celebration cake"},
+  {id:"anniversary-cake",name:"Anniversary Cake",category:"cakes",price:899,unit:"kg",image:"images/images/cakes/anniversary-cake.jpg",description:"Beautiful cake for special anniversaries",label:"Special"},
+  {id:"blueberry-cake",name:"Blueberry Cake",category:"cakes",price:699,unit:"kg",image:"images/images/cakes/blueberry-cake.jpg",description:"Blueberry cream and soft sponge"},
+  {id:"chocolate-cake",name:"Chocolate Cake",category:"cakes",price:499,unit:"kg",image:"images/images/cakes/chocolate-cake.jpg",description:"Classic chocolate cream cake",label:"Bestseller"},
+  {id:"coffee-cake",name:"Coffee Cake",category:"cakes",price:599,unit:"kg",image:"images/images/cakes/coffee-cake.jpg",description:"Coffee flavoured cream cake"},
+  {id:"ferrero-cake",name:"Ferrero Rocher Cake",category:"cakes",price:999,unit:"kg",image:"images/images/cakes/ferrero-cake.jpg",description:"Rich chocolate and hazelnut cake"},
+  {id:"fruit-cake",name:"Fresh Fruit Cake",category:"cakes",price:649,unit:"kg",image:"images/images/cakes/fruit-cake.jpg",description:"Fresh seasonal fruits and cream"},
+  {id:"kitkat-cake",name:"KitKat Cake",category:"cakes",price:699,unit:"kg",image:"images/images/cakes/kitkat-cake.jpg",description:"Chocolate cake with KitKat"},
+  {id:"mango-cake",name:"Mango Cake",category:"cakes",price:599,unit:"kg",image:"images/images/cakes/mango-cake.jpg",description:"Delicious mango cream cake"},
+  {id:"oreo-cake",name:"Oreo Cake",category:"cakes",price:599,unit:"kg",image:"images/images/cakes/oreo-cake.jpg",description:"Chocolate and Oreo cream"},
+  {id:"photo-cake",name:"Photo Cake",category:"cakes",price:899,unit:"kg",image:"images/images/cakes/photo-cake.jpg",description:"Personalized photo celebration cake",label:"Custom"},
+  {id:"strawberry-cake",name:"Strawberry Cake",category:"cakes",price:549,unit:"kg",image:"images/images/cakes/strawberry-cake.jpg",description:"Strawberry flavoured cream cake"},
+  {id:"theme-cake",name:"Theme Cake",category:"cakes",price:1199,unit:"kg",image:"images/images/cakes/theme-cake.jpg",description:"Special themed celebration cake",label:"Special"},
+  {id:"vanilla-cake",name:"Vanilla Cake",category:"cakes",price:449,unit:"kg",image:"images/images/cakes/vanilla-cake.jpg",description:"Classic vanilla cream cake"},
+  {id:"wedding-cake",name:"Wedding Cake",category:"cakes",price:1499,unit:"kg",image:"images/images/cakes/wedding-cake.jpg",description:"Elegant cake for wedding celebrations"},
 
   // PASTRIES
-  {id:"chocolate-pastry",name:"Chocolate Pastry",category:"pastries",price:80,unit:"piece",image:"images/pastries/chocolate-pastry.jpg",description:"Rich chocolate pastry"},
-  {id:"black-forest-pastry",name:"Black Forest Pastry",category:"pastries",price:70,unit:"piece",image:"images/pastries/black-forest-pastry.jpg",description:"Classic black forest pastry"},
-  {id:"pineapple-pastry",name:"Pineapple Pastry",category:"pastries",price:60,unit:"piece",image:"images/pastries/pineapple-pastry.jpg",description:"Fresh pineapple pastry"},
-  {id:"red-velvet-pastry",name:"Red Velvet Pastry",category:"pastries",price:90,unit:"piece",image:"images/pastries/red-velvet-pastry.jpg",description:"Soft red velvet pastry"},
-  {id:"butterscotch-pastry",name:"Butterscotch Pastry",category:"pastries",price:70,unit:"piece",image:"images/pastries/butterscotch-pastry.jpg",description:"Crunchy butterscotch pastry"},
-  {id:"white-forest-pastry",name:"White Forest Pastry",category:"pastries",price:80,unit:"piece",image:"images/pastries/white-forest-pastry.jpg",description:"White chocolate pastry"},
-  {id:"oreo-pastry",name:"Oreo Pastry",category:"pastries",price:90,unit:"piece",image:"images/pastries/oreo-pastry.jpg",description:"Oreo cream pastry"},
-  {id:"mango-pastry",name:"Mango Pastry",category:"pastries",price:80,unit:"piece",image:"images/pastries/mango-pastry.jpg",description:"Mango flavoured pastry"},
-  {id:"strawberry-pastry",name:"Strawberry Pastry",category:"pastries",price:80,unit:"piece",image:"images/pastries/strawberry-pastry.jpg",description:"Strawberry cream pastry"},
-  {id:"fruit-pastry",name:"Fruit Pastry",category:"pastries",price:90,unit:"piece",image:"images/pastries/fruit-pastry.jpg",description:"Fresh fruit pastry"},
+  {id:"black-forest-pastry",name:"Black Forest Pastry",category:"pastries",price:70,unit:"piece",image:"images/images/pastries/black-forest-pastry.jpg",description:"Classic black forest pastry"},
+  {id:"butterscotch-pastry",name:"Butterscotch Pastry",category:"pastries",price:70,unit:"piece",image:"images/images/pastries/butterscotch-pastry.jpg",description:"Crunchy butterscotch pastry"},
+  {id:"chocolate-pastry",name:"Chocolate Pastry",category:"pastries",price:80,unit:"piece",image:"images/images/pastries/chocolate-pastry.jpg",description:"Rich chocolate pastry"},
+  {id:"coffee-pastry",name:"Coffee Pastry",category:"pastries",price:80,unit:"piece",image:"images/images/pastries/coffee-pastry.jpg",description:"Coffee flavoured pastry"},
+  {id:"fruit-pastry",name:"Fruit Pastry",category:"pastries",price:90,unit:"piece",image:"images/images/pastries/fruit-pastry.jpg",description:"Fresh fruit pastry"},
+  {id:"mango-pastry",name:"Mango Pastry",category:"pastries",price:80,unit:"piece",image:"images/images/pastries/mango-pastry.jpg",description:"Mango flavoured pastry"},
+  {id:"pineapple-pastry",name:"Pineapple Pastry",category:"pastries",price:60,unit:"piece",image:"images/images/pastries/pineapple-pastry.jpg",description:"Fresh pineapple pastry"},
+  {id:"red-velvet-pastry",name:"Red Velvet Pastry",category:"pastries",price:90,unit:"piece",image:"images/images/pastries/red-velvet-pastry.jpg",description:"Soft red velvet pastry"},
+  {id:"strawberry-pastry",name:"Strawberry Pastry",category:"pastries",price:80,unit:"piece",image:"images/images/pastries/strawberry-pastry.jpg",description:"Strawberry cream pastry"},
+  {id:"white-forest-pastry",name:"White Forest Pastry",category:"pastries",price:80,unit:"piece",image:"images/images/pastries/white-forest-pastry.jpg",description:"White chocolate pastry"},
 
   // CUPCAKES
-  {id:"vanilla-cupcake",name:"Vanilla Cupcake",category:"cupcakes",price:40,unit:"piece",image:"images/cupcakes/vanilla-cupcake.jpg",description:"Soft vanilla cupcake"},
-  {id:"chocolate-cupcake",name:"Chocolate Cupcake",category:"cupcakes",price:50,unit:"piece",image:"images/cupcakes/chocolate-cupcake.jpg",description:"Chocolate topped cupcake"},
-  {id:"red-velvet-cupcake",name:"Red Velvet Cupcake",category:"cupcakes",price:60,unit:"piece",image:"images/cupcakes/red-velvet-cupcake.jpg",description:"Red velvet cream cupcake"},
-  {id:"oreo-cupcake",name:"Oreo Cupcake",category:"cupcakes",price:60,unit:"piece",image:"images/cupcakes/oreo-cupcake.jpg",description:"Oreo topped cupcake"},
-  {id:"strawberry-cupcake",name:"Strawberry Cupcake",category:"cupcakes",price:50,unit:"piece",image:"images/cupcakes/strawberry-cupcake.jpg",description:"Strawberry cream cupcake"},
-  {id:"butterscotch-cupcake",name:"Butterscotch Cupcake",category:"cupcakes",price:50,unit:"piece",image:"images/cupcakes/butterscotch-cupcake.jpg",description:"Butterscotch cupcake"},
-  {id:"coffee-cupcake",name:"Coffee Cupcake",category:"cupcakes",price:55,unit:"piece",image:"images/cupcakes/coffee-cupcake.jpg",description:"Coffee flavoured cupcake"},
-  {id:"vanilla-choco-cupcake",name:"Choco Chip Cupcake",category:"cupcakes",price:55,unit:"piece",image:"images/cupcakes/choco-chip-cupcake.jpg",description:"Vanilla with chocolate chips"},
+  {id:"vanilla-cupcake",name:"Vanilla Cupcake",category:"cupcakes",price:40,unit:"piece",image:"images/images/cupcakes/vanilla-cupcake.jpg",description:"Soft vanilla cupcake"},
+  {id:"chocolate-cupcake",name:"Chocolate Cupcake",category:"cupcakes",price:50,unit:"piece",image:"images/images/cupcakes/chocolate-cupcake.jpg",description:"Chocolate topped cupcake"},
+  {id:"red-velvet-cupcake",name:"Red Velvet Cupcake",category:"cupcakes",price:60,unit:"piece",image:"images/images/cupcakes/red-velvet-cupcake.jpg",description:"Red velvet cream cupcake"},
+  {id:"oreo-cupcake",name:"Oreo Cupcake",category:"cupcakes",price:60,unit:"piece",image:"images/images/cupcakes/oreo-cupcake.jpg",description:"Oreo topped cupcake"},
+  {id:"strawberry-cupcake",name:"Strawberry Cupcake",category:"cupcakes",price:50,unit:"piece",image:"images/images/cupcakes/strawberry-cupcake.jpg",description:"Strawberry cream cupcake"},
+  {id:"butterscotch-cupcake",name:"Butterscotch Cupcake",category:"cupcakes",price:50,unit:"piece",image:"images/images/cupcakes/butterscotch-cupcake.jpg",description:"Butterscotch cupcake"},
+  {id:"coffee-cupcake",name:"Coffee Cupcake",category:"cupcakes",price:55,unit:"piece",image:"images/images/cupcakes/coffee-cupcake.jpg",description:"Coffee flavoured cupcake"},
+  {id:"choco-chip-cupcake",name:"Choco Chip Cupcake",category:"cupcakes",price:55,unit:"piece",image:"images/images/cupcakes/choco-chip-cupcake.jpg",description:"Vanilla with chocolate chips"},
 
   // SWEETS
-  {id:"motichoor-ladoo",name:"Motichoor Ladoo",category:"sweets",price:300,unit:"kg",image:"images/sweets/motichoor-ladoo.jpg",description:"Traditional motichoor ladoo"},
-  {id:"besan-ladoo",name:"Besan Ladoo",category:"sweets",price:350,unit:"kg",image:"images/sweets/besan-ladoo.jpg",description:"Traditional gram flour ladoo"},
-  {id:"kaju-katli",name:"Kaju Katli",category:"sweets",price:800,unit:"kg",image:"images/sweets/kaju-katli.jpg",description:"Classic cashew sweet"},
-  {id:"gulab-jamun",name:"Gulab Jamun",category:"sweets",price:300,unit:"kg",image:"images/sweets/gulab-jamun.jpg",description:"Soft syrup soaked gulab jamun"},
-  {id:"rasgulla",name:"Rasgulla",category:"sweets",price:280,unit:"kg",image:"images/sweets/rasgulla.jpg",description:"Soft Bengali rasgulla"},
-  {id:"milk-cake",name:"Milk Cake",category:"sweets",price:450,unit:"kg",image:"images/sweets/milk-cake.jpg",description:"Traditional milk cake"},
-  {id:"soan-papdi",name:"Soan Papdi",category:"sweets",price:350,unit:"kg",image:"images/sweets/soan-papdi.jpg",description:"Flaky traditional sweet"},
-  {id:"peda",name:"Milk Peda",category:"sweets",price:400,unit:"kg",image:"images/sweets/peda.jpg",description:"Traditional milk peda"},
-  {id:"kalakand",name:"Kalakand",category:"sweets",price:450,unit:"kg",image:"images/sweets/kalakand.jpg",description:"Rich milk based sweet"},
-  {id:"jalebi",name:"Jalebi",category:"sweets",price:250,unit:"kg",image:"images/sweets/jalebi.jpg",description:"Crispy syrup soaked jalebi"},
-  {id:"kaju-roll",name:"Kaju Roll",category:"sweets",price:850,unit:"kg",image:"images/sweets/kaju-roll.jpg",description:"Cashew based sweet"},
-  {id:"coconut-ladoo",name:"Coconut Ladoo",category:"sweets",price:350,unit:"kg",image:"images/sweets/coconut-ladoo.jpg",description:"Delicious coconut ladoo"},
-  {id:"barfi",name:"Milk Barfi",category:"sweets",price:400,unit:"kg",image:"images/sweets/barfi.jpg",description:"Classic milk barfi"},
-  {id:"imarti",name:"Imarti",category:"sweets",price:280,unit:"kg",image:"images/sweets/imarti.jpg",description:"Traditional Indian sweet"},
-  {id:"cham-cham",name:"Cham Cham",category:"sweets",price:350,unit:"kg",image:"images/sweets/cham-cham.jpg",description:"Soft Bengali cham cham"},
+  {id:"motichoor-ladoo",name:"Motichoor Ladoo",category:"sweets",price:300,unit:"kg",image:"images/images/sweets/motichoor-ladoo.jpg",description:"Traditional motichoor ladoo"},
+  {id:"besan-ladoo",name:"Besan Ladoo",category:"sweets",price:350,unit:"kg",image:"images/images/sweets/besan-ladoo.jpg",description:"Traditional gram flour ladoo"},
+  {id:"kaju-katli",name:"Kaju Katli",category:"sweets",price:800,unit:"kg",image:"images/images/sweets/kaju-katli.jpg",description:"Classic cashew sweet"},
+  {id:"gulab-jamun",name:"Gulab Jamun",category:"sweets",price:300,unit:"kg",image:"images/images/sweets/gulab-jamun.jpg",description:"Soft syrup soaked gulab jamun"},
+  {id:"rasgulla",name:"Rasgulla",category:"sweets",price:280,unit:"kg",image:"images/images/sweets/rasgulla.jpg",description:"Soft Bengali rasgulla"},
+  {id:"soan-papdi",name:"Soan Papdi",category:"sweets",price:350,unit:"kg",image:"images/images/sweets/soan-papdi.jpg",description:"Flaky traditional sweet"},
+  {id:"milk-peda",name:"Milk Peda",category:"sweets",price:400,unit:"kg",image:"images/images/sweets/milk-peda.jpg",description:"Traditional milk peda"},
+  {id:"kalakand",name:"Kalakand",category:"sweets",price:450,unit:"kg",image:"images/images/sweets/kalakand.jpg",description:"Rich milk based sweet"},
+  {id:"kaju-roll",name:"Kaju Roll",category:"sweets",price:850,unit:"kg",image:"images/images/sweets/kaju-roll.jpg",description:"Cashew based sweet"},
+  {id:"chocolate-barfi",name:"Chocolate Barfi",category:"sweets",price:450,unit:"kg",image:"images/images/sweets/chocolate-barfi.jpg",description:"Delicious chocolate barfi"},
+  {id:"coconut-barfi",name:"Coconut Barfi",category:"sweets",price:350,unit:"kg",image:"images/images/sweets/coconut-barfi.jpg",description:"Traditional coconut barfi"},
+  {id:"dry-fruit-ladoo",name:"Dry Fruit Ladoo",category:"sweets",price:650,unit:"kg",image:"images/images/sweets/dry-fruit-ladoo.jpg",description:"Rich dry fruit ladoo"},
+  {id:"moong-dal-halwa",name:"Moong Dal Halwa",category:"sweets",price:500,unit:"kg",image:"images/images/sweets/moong-dal-halwa.jpg",description:"Traditional moong dal halwa"},
+  {id:"plain-barfi",name:"Plain Barfi",category:"sweets",price:400,unit:"kg",image:"images/images/sweets/plain-barfi.jpg",description:"Classic Indian milk barfi"},
+  {id:"rasmalai",name:"Rasmalai",category:"sweets",price:400,unit:"kg",image:"images/images/sweets/rasmalai.jpg",description:"Soft rasmalai in creamy milk"},
 
   // DESSERTS
-  {id:"chocolate-mousse",name:"Chocolate Mousse",category:"desserts",price:120,unit:"piece",image:"images/desserts/chocolate-mousse.jpg",description:"Smooth creamy chocolate mousse"},
-  {id:"brownie",name:"Chocolate Brownie",category:"desserts",price:100,unit:"piece",image:"images/desserts/brownie.jpg",description:"Rich chocolate brownie"},
-  {id:"cheesecake",name:"Cheesecake",category:"desserts",price:150,unit:"piece",image:"images/desserts/cheesecake.jpg",description:"Creamy cheesecake"},
-  {id:"tiramisu",name:"Tiramisu",category:"desserts",price:150,unit:"piece",image:"images/desserts/tiramisu.jpg",description:"Coffee flavoured dessert"},
-  {id:"cup-dessert",name:"Cup Dessert",category:"desserts",price:100,unit:"piece",image:"images/desserts/cup-dessert.jpg",description:"Layered dessert cup"},
-  {id:"chocolate-pudding",name:"Chocolate Pudding",category:"desserts",price:100,unit:"piece",image:"images/desserts/chocolate-pudding.jpg",description:"Smooth chocolate pudding"},
-  {id:"fruit-custard",name:"Fruit Custard",category:"desserts",price:90,unit:"piece",image:"images/desserts/fruit-custard.jpg",description:"Fresh fruit custard"}
+  {id:"chocolate-mousse",name:"Chocolate Mousse",category:"desserts",price:120,unit:"piece",image:"images/images/desserts/chocolate-mousse.jpg",description:"Smooth creamy chocolate mousse"},
+  {id:"brownie",name:"Chocolate Brownie",category:"desserts",price:100,unit:"piece",image:"images/images/desserts/brownie.jpg",description:"Rich chocolate brownie"},
+  {id:"cheesecake",name:"Cheesecake",category:"desserts",price:150,unit:"piece",image:"images/images/desserts/cheesecake.jpg",description:"Creamy cheesecake"},
+  {id:"tiramisu",name:"Tiramisu",category:"desserts",price:150,unit:"piece",image:"images/images/desserts/tiramisu.jpg",description:"Coffee flavoured dessert"},
+  {id:"cup-dessert",name:"Cup Dessert",category:"desserts",price:100,unit:"piece",image:"images/images/desserts/cup-dessert.jpg",description:"Layered dessert cup"},
+  {id:"chocolate-pudding",name:"Chocolate Pudding",category:"desserts",price:100,unit:"piece",image:"images/images/desserts/chocolate-pudding.jpg",description:"Smooth chocolate pudding"},
+  {id:"fruit-custard",name:"Fruit Custard",category:"desserts",price:90,unit:"piece",image:"images/images/desserts/fruit-custard.jpg",description:"Fresh fruit custard"},
+
+  // DECORATIONS - DEMO PRICES
+  {id:"birthday-balloons",name:"Birthday Balloons",category:"decorations",price:99,unit:"piece",image:"images/images/decorations/birthday-balloons.jpg",description:"Colourful birthday balloons"},
+  {id:"birthday-decoration-kit",name:"Birthday Decoration Kit",category:"decorations",price:299,unit:"piece",image:"images/images/decorations/birthday-decoration-kit.jpg",description:"Complete birthday decoration kit"},
+  {id:"decoration-lights",name:"Decoration Lights",category:"decorations",price:199,unit:"piece",image:"images/images/decorations/decoration-lights.jpg",description:"Decorative lights for celebrations"},
+  {id:"foil-curtains",name:"Foil Curtains",category:"decorations",price:149,unit:"piece",image:"images/images/decorations/foil-curtains.jpg",description:"Shiny party backdrop curtains"},
+  {id:"happy-birthday-banner",name:"Happy Birthday Banner",category:"decorations",price:99,unit:"piece",image:"images/images/decorations/happy-birthday-banner.jpg",description:"Birthday celebration banner"},
+  {id:"led-balloons",name:"LED Balloons",category:"decorations",price:149,unit:"piece",image:"images/images/decorations/led-balloons.jpg",description:"Decorative LED balloons"},
+  {id:"number-balloons",name:"Number Balloons",category:"decorations",price:99,unit:"piece",image:"images/images/decorations/number-balloons.jpg",description:"Number balloons for birthdays"},
+
+  // CAKE ACCESSORIES - DEMO PRICES
+  {id:"birthday-letter-candles",name:"Birthday Letter Candles",category:"cake-accessories",price:99,unit:"piece",image:"images/images/cake-accessories/birthday-letter-candles.jpg",description:"Letter candles for birthday cakes"},
+  {id:"cake-board",name:"Cake Board",category:"cake-accessories",price:50,unit:"piece",image:"images/images/cake-accessories/cake-board.jpg",description:"Strong cake presentation board"},
+  {id:"cake-decoration-topper",name:"Cake Decoration Topper",category:"cake-accessories",price:99,unit:"piece",image:"images/images/cake-accessories/cake-decoration-topper.jpg",description:"Decorative cake topper"},
+  {id:"cake-knife",name:"Cake Knife",category:"cake-accessories",price:79,unit:"piece",image:"images/images/cake-accessories/cake-knife.jpg",description:"Cake cutting knife"},
+  {id:"cake-server",name:"Cake Server",category:"cake-accessories",price:99,unit:"piece",image:"images/images/cake-accessories/cake-server.jpg",description:"Cake serving tool"},
+  {id:"happy-birthday-topper",name:"Happy Birthday Topper",category:"cake-accessories",price:79,unit:"piece",image:"images/images/cake-accessories/happy-birthday-topper.jpg",description:"Happy birthday cake topper"},
+  {id:"musical-candle",name:"Musical Candle",category:"cake-accessories",price:149,unit:"piece",image:"images/images/cake-accessories/musical-candle.jpg",description:"Musical birthday cake candle"},
+  {id:"number-candles",name:"Number Candles",category:"cake-accessories",price:49,unit:"piece",image:"images/images/cake-accessories/number-candles.jpg",description:"Number candles for cakes"}
 ];
 
-let PRODUCTS = readData(KEYS.products, DEFAULT_PRODUCTS);
+/* Update built-in catalogue while preserving admin-added products. */
+const savedProducts = readData(KEYS.products, []);
+const customProducts = Array.isArray(savedProducts)
+  ? savedProducts.filter(product =>
+      product && String(product.id).startsWith("custom-"))
+  : [];
+
+let PRODUCTS = [...DEFAULT_PRODUCTS, ...customProducts];
+saveData(KEYS.products, PRODUCTS);
+
 let cart = readData(KEYS.cart, []);
+if (!Array.isArray(cart)) cart = [];
+
 let orders = readData(KEYS.orders, []);
+if (!Array.isArray(orders)) orders = [];
+
 let currentUser = readData(KEYS.user, null);
 let activeCategory = "all";
 let searchText = "";
@@ -130,24 +158,25 @@ let searchText = "";
 ========================================== */
 
 function money(amount) {
-  return "₹" + Number(amount).toFixed(2);
+  return "₹" + Number(amount || 0).toFixed(2);
 }
 
 function getProduct(id) {
-  return PRODUCTS.find(p => p.id === id);
+  return PRODUCTS.find(product => product.id === id);
 }
 
 function itemPrice(product, grams) {
-  if (product.unit === "kg") {
-    return product.price * grams / 1000;
-  }
-  return product.price;
+  return product.unit === "kg"
+    ? product.price * grams / 1000
+    : product.price;
 }
 
 function cartTotal() {
   return cart.reduce((sum, item) => {
     const product = getProduct(item.id);
-    return sum + (product ? itemPrice(product, item.grams) * item.qty : 0);
+    return sum + (product
+      ? itemPrice(product, item.grams) * item.qty
+      : 0);
   }, 0);
 }
 
@@ -159,12 +188,12 @@ function toast(message) {
   const old = document.querySelector(".toast");
   if (old) old.remove();
 
-  const el = document.createElement("div");
-  el.className = "toast";
-  el.textContent = message;
-  document.body.appendChild(el);
+  const element = document.createElement("div");
+  element.className = "toast";
+  element.textContent = message;
+  document.body.appendChild(element);
 
-  setTimeout(() => el.remove(), 2500);
+  setTimeout(() => element.remove(), 2500);
 }
 
 function makeId() {
@@ -234,8 +263,8 @@ function renderLogin() {
       </form>
     `;
 
-    $("verify-form").addEventListener("submit", e => {
-      e.preventDefault();
+    $("verify-form").addEventListener("submit", event => {
+      event.preventDefault();
 
       if ($("otp-input").value.trim() !== DEMO_OTP) {
         toast("Incorrect demo OTP.");
@@ -267,8 +296,18 @@ function logout() {
    4. HOME PAGE
 ========================================== */
 
+const CATEGORIES = [
+  {id:"cakes",name:"Cakes",icon:"🎂"},
+  {id:"pastries",name:"Pastries",icon:"🥐"},
+  {id:"cupcakes",name:"Cupcakes",icon:"🧁"},
+  {id:"sweets",name:"Sweets",icon:"🍬"},
+  {id:"desserts",name:"Desserts",icon:"🍮"},
+  {id:"decorations",name:"Decorations",icon:"🎈"},
+  {id:"cake-accessories",name:"Cake Accessories",icon:"🕯️"}
+];
+
 function renderHome() {
-  if (!currentUser) {
+  if (!currentUser || !currentUser.loggedIn) {
     renderLogin();
     return;
   }
@@ -286,7 +325,7 @@ function renderHome() {
 
         <div class="header-actions">
           <button class="header-btn" onclick="showCart()">
-            🛒 Cart (${cart.reduce((s,i)=>s+i.qty,0)})
+            🛒 Cart (${cart.reduce((sum,item)=>sum+item.qty,0)})
           </button>
           <button class="header-btn" onclick="showOrders()">Orders</button>
           <button class="header-btn" onclick="showAdmin()">Admin</button>
@@ -303,8 +342,8 @@ function renderHome() {
               <span class="hero-tag">BAKED WITH LOVE ❤️</span>
               <h1>Make Your Moments <span>Extra Sweet</span></h1>
               <p>
-                Delicious cakes, pastries, cupcakes, sweets and desserts
-                for every celebration. Freshness and happiness in every bite.
+                Delicious cakes, pastries, cupcakes, sweets, desserts
+                and celebration accessories for every occasion.
               </p>
               <button class="btn btn-primary"
                 onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
@@ -324,21 +363,13 @@ function renderHome() {
           </div>
 
           <div class="category-grid">
-            <div class="category-card" onclick="filterCategory('cakes')">
-              <div class="category-icon">🎂</div><h3>Cakes</h3>
-            </div>
-            <div class="category-card" onclick="filterCategory('pastries')">
-              <div class="category-icon">🧁</div><h3>Pastries</h3>
-            </div>
-            <div class="category-card" onclick="filterCategory('cupcakes')">
-              <div class="category-icon">🍰</div><h3>Cupcakes</h3>
-            </div>
-            <div class="category-card" onclick="filterCategory('sweets')">
-              <div class="category-icon">🍬</div><h3>Sweets</h3>
-            </div>
-            <div class="category-card" onclick="filterCategory('desserts')">
-              <div class="category-icon">🍮</div><h3>Desserts</h3>
-            </div>
+            ${CATEGORIES.map(category => `
+              <div class="category-card"
+                onclick="filterCategory('${category.id}')">
+                <div class="category-icon">${category.icon}</div>
+                <h3>${category.name}</h3>
+              </div>
+            `).join("")}
           </div>
         </div>
       </section>
@@ -353,15 +384,15 @@ function renderHome() {
           <div class="shop-toolbar">
             <div class="search-box">
               <input id="product-search" type="search"
-                placeholder="Search cakes, pastries, sweets...">
+                placeholder="Search products...">
             </div>
+
             <div class="filter-list">
               <button class="filter-btn active" data-category="all">All</button>
-              <button class="filter-btn" data-category="cakes">Cakes</button>
-              <button class="filter-btn" data-category="pastries">Pastries</button>
-              <button class="filter-btn" data-category="cupcakes">Cupcakes</button>
-              <button class="filter-btn" data-category="sweets">Sweets</button>
-              <button class="filter-btn" data-category="desserts">Desserts</button>
+              ${CATEGORIES.map(category => `
+                <button class="filter-btn"
+                  data-category="${category.id}">${category.name}</button>
+              `).join("")}
             </div>
           </div>
 
@@ -373,8 +404,9 @@ function renderHome() {
         <div class="container">
           <div class="section-heading">
             <h2>Custom Celebration Cakes</h2>
-            <p>Share your design idea with us and discuss your custom cake.</p>
-            <button class="btn btn-primary" onclick="contactWhatsApp('Hello! I want to discuss a custom cake design.')">
+            <p>Share your design idea and discuss your custom cake with us.</p>
+            <button class="btn btn-primary"
+              onclick="contactWhatsApp('Hello! I want to discuss a custom cake design.')">
               Discuss My Custom Cake
             </button>
           </div>
@@ -386,9 +418,8 @@ function renderHome() {
           <div class="panel-card">
             <h2>🎆 Crackers Information</h2>
             <p style="color:var(--muted);margin-top:10px;line-height:1.8">
-              This section can display general firework safety information,
-              legal notices and safe-use guidance. It does not support
-              online purchase or checkout.
+              This section provides general firework safety information
+              and legal notices. It does not support online purchase or checkout.
             </p>
             <p style="margin-top:12px">
               Always follow local rules and official safety instructions.
@@ -430,15 +461,16 @@ function renderHome() {
 
   document.querySelectorAll(".filter-btn").forEach(button => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      button.classList.add("active");
       activeCategory = button.dataset.category;
+      document.querySelectorAll(".filter-btn").forEach(item =>
+        item.classList.toggle("active", item === button)
+      );
       renderProducts();
     });
   });
 
   $("product-search").addEventListener("input", event => {
-    searchText = event.target.value.toLowerCase();
+    searchText = event.target.value.toLowerCase().trim();
     renderProducts();
   });
 
@@ -449,7 +481,10 @@ function filterCategory(category) {
   activeCategory = category;
 
   document.querySelectorAll(".filter-btn").forEach(button => {
-    button.classList.toggle("active", button.dataset.category === category);
+    button.classList.toggle(
+      "active",
+      button.dataset.category === category
+    );
   });
 
   renderProducts();
@@ -468,8 +503,9 @@ function renderProducts() {
     const categoryMatch = activeCategory === "all" ||
       product.category === activeCategory;
 
-    const searchMatch = product.name.toLowerCase().includes(searchText) ||
-      product.description.toLowerCase().includes(searchText);
+    const searchMatch =
+      product.name.toLowerCase().includes(searchText) ||
+      String(product.description || "").toLowerCase().includes(searchText);
 
     return categoryMatch && searchMatch;
   });
@@ -490,7 +526,9 @@ function renderProducts() {
           alt="${escapeHTML(product.name)}"
           loading="lazy"
           onerror="imageFallback(this)">
-        ${product.label ? `<span class="product-badge">${escapeHTML(product.label)}</span>` : ""}
+        ${product.label
+          ? `<span class="product-badge">${escapeHTML(product.label)}</span>`
+          : ""}
       </div>
 
       <div class="product-info">
@@ -504,7 +542,8 @@ function renderProducts() {
               / ${product.unit === "kg" ? "kg" : "piece"}
             </small>
           </span>
-          <button class="add-cart-btn" onclick="addToCart('${product.id}')">
+          <button class="add-cart-btn"
+            onclick="addToCart('${escapeHTML(product.id)}')">
             + Add
           </button>
         </div>
@@ -548,11 +587,14 @@ function addToCart(id) {
 function showCart() {
   if (!currentUser) return renderLogin();
 
+  const validCart = cart.filter(item => getProduct(item.id));
+  cart = validCart;
+  saveCart();
+
   const itemsHTML = cart.map((item, index) => {
     const product = getProduct(item.id);
-    if (!product) return "";
-
     const price = itemPrice(product, item.grams) * item.qty;
+
     const weightText = product.unit === "kg"
       ? `${item.grams} g`
       : "Per piece";
@@ -562,9 +604,11 @@ function showCart() {
         <img src="${escapeHTML(product.image)}"
           alt="${escapeHTML(product.name)}"
           onerror="imageFallback(this)">
+
         <div class="cart-item-details">
           <h3>${escapeHTML(product.name)}</h3>
           <p>${weightText} · ${money(price)}</p>
+
           <div class="cart-controls">
             ${product.unit === "kg"
               ? `<button onclick="editWeight(${index})">Edit grams</button>`
@@ -595,7 +639,8 @@ function showCart() {
               <div class="empty-state">
                 <h3>Your cart is empty</h3>
                 <p>Add something delicious!</p>
-                <button class="btn btn-primary" onclick="renderHome()" style="margin-top:15px">
+                <button class="btn btn-primary"
+                  onclick="renderHome()" style="margin-top:15px">
                   Explore Products
                 </button>
               </div>
@@ -700,7 +745,8 @@ function showCheckout() {
 
             <div class="form-group">
               <label>Mobile Number</label>
-              <input class="form-control" value="${escapeHTML(currentUser.mobile)}" disabled>
+              <input class="form-control"
+                value="${escapeHTML(currentUser.mobile)}" disabled>
             </div>
 
             <div class="form-group">
@@ -715,9 +761,12 @@ function showCheckout() {
                 rows="2" placeholder="Any special instructions?"></textarea>
             </div>
 
-            <h3 style="margin:20px 0 12px">Order Total: ${money(cartTotal())}</h3>
+            <h3 style="margin:20px 0 12px">
+              Order Total: ${money(cartTotal())}
+            </h3>
+
             <p style="color:var(--muted);font-size:12px;margin-bottom:20px">
-              This is a demo checkout. No online payment is processed.
+              Demo checkout only. No online payment is processed.
             </p>
 
             <button class="btn btn-primary full-width" type="submit">
@@ -807,6 +856,12 @@ function contactWhatsApp(message) {
   window.open(url, "_blank", "noopener");
 }
 
+function contactWhatsAppForOrder(orderId) {
+  const order = orders.find(item => item.id === orderId);
+  if (!order) return toast("Order not found.");
+  contactWhatsApp(orderMessage(order));
+}
+
 function showOrderSuccess(order) {
   $("app").innerHTML = `
     <main class="page-center">
@@ -814,18 +869,24 @@ function showOrderSuccess(order) {
         <div class="auth-logo">🎉</div>
         <h2>Thank You!</h2>
         <p>Your demo order has been saved in this browser.</p>
+
         <div class="panel-card">
           <h3>Order ID: ${escapeHTML(order.id)}</h3>
-          <h2 style="color:var(--primary);margin-top:12px">${money(order.total)}</h2>
+          <h2 style="color:var(--primary);margin-top:12px">
+            ${money(order.total)}
+          </h2>
         </div>
+
         <button class="btn btn-primary full-width"
-          onclick="contactWhatsApp(${JSON.stringify(orderMessage(order))})">
+          onclick="contactWhatsAppForOrder('${escapeHTML(order.id)}')">
           Send Order on WhatsApp
         </button>
+
         <button class="btn btn-outline full-width"
           style="margin-top:12px" onclick="showOrders()">
           View My Orders
         </button>
+
         <button class="btn btn-outline full-width"
           style="margin-top:12px" onclick="renderHome()">
           Back to Home
@@ -840,6 +901,8 @@ function showOrderSuccess(order) {
 ========================================== */
 
 function showOrders() {
+  if (!currentUser) return renderLogin();
+
   const myOrders = orders.filter(order =>
     order.mobile === currentUser.mobile
   );
@@ -858,12 +921,19 @@ function showOrders() {
           <div class="panel-card">
             <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
               <h3>${escapeHTML(order.id)}</h3>
-              <strong style="color:var(--primary)">${escapeHTML(order.status)}</strong>
+              <strong style="color:var(--primary)">
+                ${escapeHTML(order.status)}
+              </strong>
             </div>
-            <p style="color:var(--muted);margin:10px 0">${escapeHTML(order.date)}</p>
+
+            <p style="color:var(--muted);margin:10px 0">
+              ${escapeHTML(order.date)}
+            </p>
+
             <h3>${money(order.total)}</h3>
+
             <button class="btn btn-outline" style="margin-top:15px"
-              onclick="contactWhatsApp(${JSON.stringify(orderMessage(order))})">
+              onclick="contactWhatsAppForOrder('${escapeHTML(order.id)}')">
               Contact on WhatsApp
             </button>
           </div>
@@ -906,6 +976,7 @@ function renderAdmin() {
 
     <main class="section">
       <div class="container">
+
         <div class="admin-stats">
           <div class="stat-card">
             <p>Total Products</p>
@@ -923,16 +994,17 @@ function renderAdmin() {
 
         <div class="panel-card" style="margin-top:25px">
           <h2>Manage Orders</h2>
+
           ${orders.length ? orders.map(order => `
             <div class="cart-item" style="margin-top:15px">
               <div class="cart-item-details">
                 <h3>${escapeHTML(order.id)} — ${escapeHTML(order.customer)}</h3>
                 <p>${escapeHTML(order.mobile)} · ${money(order.total)}</p>
                 <p>${escapeHTML(order.address)}</p>
+
                 <div class="cart-controls">
-                  <select class="form-control"
-                    style="width:auto"
-                    onchange="updateOrderStatus('${order.id}',this.value)">
+                  <select class="form-control" style="width:auto"
+                    onchange="updateOrderStatus('${escapeHTML(order.id)}',this.value)">
                     ${["Received","Preparing","Ready","Out for Delivery","Delivered","Cancelled"].map(status =>
                       `<option value="${status}" ${order.status===status?"selected":""}>${status}</option>`
                     ).join("")}
@@ -943,27 +1015,30 @@ function renderAdmin() {
           `).join("") : "<p>No demo orders yet.</p>"}
         </div>
 
-        <div class="panel-card">
+        <div class="panel-card" style="margin-top:25px">
           <h2>Add New Product</h2>
+
           <form id="new-product-form" style="margin-top:18px">
             <div class="form-group">
               <label>Product Name</label>
               <input class="form-control" id="new-name" required>
             </div>
+
             <div class="form-group">
               <label>Category</label>
               <select class="form-control" id="new-category">
-                <option value="cakes">Cakes</option>
-                <option value="pastries">Pastries</option>
-                <option value="cupcakes">Cupcakes</option>
-                <option value="sweets">Sweets</option>
-                <option value="desserts">Desserts</option>
+                ${CATEGORIES.map(category =>
+                  `<option value="${category.id}">${category.name}</option>`
+                ).join("")}
               </select>
             </div>
+
             <div class="form-group">
               <label>Price (₹)</label>
-              <input class="form-control" id="new-price" type="number" min="1" required>
+              <input class="form-control" id="new-price"
+                type="number" min="1" required>
             </div>
+
             <div class="form-group">
               <label>Unit</label>
               <select class="form-control" id="new-unit">
@@ -971,14 +1046,48 @@ function renderAdmin() {
                 <option value="piece">Per piece</option>
               </select>
             </div>
+
             <div class="form-group">
               <label>Image Path</label>
               <input class="form-control" id="new-image"
-                placeholder="images/cakes/my-cake.jpg" required>
+                placeholder="images/images/cakes/my-cake.jpg" required>
             </div>
-            <button class="btn btn-primary" type="submit">Add Product</button>
+
+            <div class="form-group">
+              <label>Description</label>
+              <input class="form-control" id="new-description"
+                placeholder="Product description">
+            </div>
+
+            <button class="btn btn-primary" type="submit">
+              Add Product
+            </button>
           </form>
         </div>
+
+        <div class="panel-card" style="margin-top:25px">
+          <h2>Manage Product Prices</h2>
+          <p style="color:var(--muted);margin:8px 0 15px">
+            Change demo prices whenever required.
+          </p>
+
+          <div class="admin-product-list">
+            ${PRODUCTS.map(product => `
+              <div class="cart-item">
+                <div class="cart-item-details">
+                  <h3>${escapeHTML(product.name)}</h3>
+                  <p>${escapeHTML(product.category)} · ${money(product.price)} / ${product.unit}</p>
+                  <button class="btn btn-outline"
+                    style="margin-top:8px"
+                    onclick="editProductPrice('${escapeHTML(product.id)}')">
+                    Edit Price
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
       </div>
     </main>
   `;
@@ -991,6 +1100,7 @@ function renderAdmin() {
     const price = Number($("new-price").value);
     const unit = $("new-unit").value;
     const image = $("new-image").value.trim();
+    const description = $("new-description").value.trim();
 
     if (!name || !Number.isFinite(price) || price <= 0 || !image) {
       toast("Please enter valid product details.");
@@ -1004,13 +1114,38 @@ function renderAdmin() {
       price,
       unit,
       image,
-      description: "Freshly prepared at Celebration Cake Zone"
+      description: description || "Freshly prepared at Celebration Cake Zone"
     });
 
     saveData(KEYS.products, PRODUCTS);
-    toast("Product added!");
+    toast("Product added successfully!");
     renderAdmin();
   });
+}
+
+function editProductPrice(productId) {
+  const product = getProduct(productId);
+  if (!product) return;
+
+  const newPrice = prompt(
+    "Enter new price for " + product.name,
+    product.price
+  );
+
+  if (newPrice === null) return;
+
+  const price = Number(newPrice);
+
+  if (!Number.isFinite(price) || price <= 0) {
+    toast("Please enter a valid price.");
+    return;
+  }
+
+  product.price = price;
+  saveData(KEYS.products, PRODUCTS);
+
+  toast("Product price updated!");
+  renderAdmin();
 }
 
 function updateOrderStatus(orderId, status) {
